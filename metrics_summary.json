@@ -1,0 +1,44 @@
+{
+  "regression": {
+    "RandomForestRegressor": {
+      "RMSE": 1.0051,
+      "MAE": 0.7259,
+      "R2": -0.0726
+    },
+    "XGBRegressor": {
+      "RMSE": 0.9983,
+      "MAE": 0.7222,
+      "R2": -0.0582
+    },
+    "LGBMRegressor": {
+      "RMSE": 1.0011,
+      "MAE": 0.7236,
+      "R2": -0.0641
+    }
+  },
+  "classification": {
+    "RandomForestClassifier": {
+      "Accuracy": 0.4033,
+      "Precision": 0.4675,
+      "Recall": 0.4033,
+      "F1_Weighted": 0.4177
+    },
+    "XGBClassifier": {
+      "Accuracy": 0.5093,
+      "Precision": 0.5239,
+      "Recall": 0.5093,
+      "F1_Weighted": 0.4635
+    },
+    "LGBMClassifier": {
+      "Accuracy": 0.4154,
+      "Precision": 0.4739,
+      "Recall": 0.4154,
+      "F1_Weighted": 0.4358
+    }
+  },
+  "recommendation": {
+    "SVD_Reconstruction_RMSE": 0.3502,
+    "Num_Users": 33530,
+    "Num_Items": 30
+  }
+}
