@@ -16,7 +16,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from src.recommender import recommend_for_user
+from recommender import recommend_for_user
 
 st.set_page_config(
     page_title="VoyageIQ | Tourism Experience Analytics",
@@ -237,7 +237,7 @@ def render_kpi(col, label: str, value: str, delta: str, accent: str = "#0EA5E9")
 
 @st.cache_data
 def load_data():
-    data_path = "data/processed/tourism_cleaned.csv"
+    data_path = "tourism_cleaned.csv"
     if not os.path.exists(data_path):
         return None
     return pd.read_csv(data_path)
@@ -245,14 +245,14 @@ def load_data():
 
 @st.cache_resource
 def load_artifacts():
-    if not os.path.exists("models/classification_bundle.joblib"):
+    if not os.path.exists("classification_bundle.joblib"):
         return None, None, None, None
-    clf_bundle = joblib.load("models/classification_bundle.joblib")
-    reg_bundle = joblib.load("models/regression_bundle.joblib")
-    rec_bundle = joblib.load("models/recommender_bundle.joblib")
+    clf_bundle = joblib.load("classification_bundle.joblib")
+    reg_bundle = joblib.load("regression_bundle.joblib")
+    rec_bundle = joblib.load("recommender_bundle.joblib")
     metrics = {}
-    if os.path.exists("models/metrics_summary.json"):
-        with open("models/metrics_summary.json") as f:
+    if os.path.exists("metrics_summary.json"):
+        with open("metrics_summary.json") as f:
             metrics = json.load(f)
     return clf_bundle, reg_bundle, rec_bundle, metrics
 
@@ -297,7 +297,7 @@ if df is not None:
 
 if df is None or clf_bundle is None:
     st.error(
-        "Processed dataset or trained models not found! Run `python -m src.data_preprocessing` and `python -m src.train_models` first."
+        "Processed dataset or trained models not found! Ensure `tourism_cleaned.csv` and the `.joblib` model files are in the repository root."
     )
     st.stop()
 
